@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-learning-app</title>
+  <script>
+    console.log("DEBUG: index.html loaded");
+    window.onerror = function (msg, url, line, col, error) {
+      console.error("Global Error:", msg, url, line, col, error);
+      document.body.innerHTML += '<div style="color:red; font-size: 24px;">Global Error: ' + msg + '</div>';
+    };
+    window.addEventListener('error', function (event) {
+      if (event.target.tagName === 'SCRIPT') {
+        console.error("Script Error: Failed to load script", event.target.src);
+        document.body.innerHTML += '<div style="color:red; font-size: 24px;">Script Load Error: ' + event.target.src + '</div>';
+      }
+    }, true);
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx" onerror="console.error('Failed to load module script')"></script>
+  <div id="debug-layer"
+    style="position: fixed; bottom: 0; left: 0; background: rgba(0,0,0,0.5); color: white; padding: 10px;">Debug Layer
+    Active</div>
+</body>
+
+</html>
